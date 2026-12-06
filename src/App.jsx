@@ -117,6 +117,54 @@ function App() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submissionStatus, setSubmissionStatus] = useState({ type: "", message: "" });
 
+  const memories = [
+    {
+      src: "/memories/recuerdo-1.jpeg",
+      alt: "Lucas y Coty en su primera foto juntos, el 24 de febrero de 2020",
+      caption: "Nuestra primera foto sin saber que iba a ser la primera",
+      date: "24 feb 2020",
+    },
+    {
+      src: "/memories/recuerdo-2.jpeg",
+      alt: "Lucas y Coty en su primer viaje juntos",
+      caption: "El primer viaje de muchos",
+      date: "",
+    },
+    {
+      src: "/memories/recuerdo-3.jpeg",
+      alt: "Lucas y Coty haciendo una pose divertida juntos durante un paseo",
+      caption: "Haciendo estupideces juntos",
+      date: "",
+    },
+    {
+      src: "/memories/recuerdo-4.jpeg",
+      alt: "Coty abraza a Lucas y celebran juntos su logro académico",
+      caption: "Acompañándonos en cada paso y celebrando cada logro",
+      date: "",
+    },
+    {
+      src: "/memories/recuerdo-5.jpeg",
+      alt: "Lucas y Coty se abrazan y se acompañan en una aventura inesperada",
+      caption: "Siempre juntos, acompañándonos en cada aventura",
+      date: "",
+    },
+    {
+      src: "/memories/recuerdo-6.jpeg",
+      alt: "Lucas y Coty abrazados, mostrando el anillo de compromiso",
+      caption: "Un anillo, una promesa y el comienzo de nuestro para siempre",
+      date: "",
+    },
+    {
+      src: "/memories/recuerdo-7.jpeg",
+      alt: "Lucas y Coty abrazados en el campo, juntos y mirando hacia el futuro",
+      caption: "De la mano, hacia todos los sueños que nos quedan por vivir",
+      date: "",
+    },
+  ];
+  const changeMemory = (direction) => {
+    setMemoryIndex((current) => (current + direction + memories.length) % memories.length);
+  };
+
   useEffect(() => {
     const syncRoute = () => {
       const path = window.location.pathname;
@@ -223,16 +271,6 @@ function App() {
       setCopied(false);
       setCopyStatus(null);
     }, 3000);
-  };
-
-  const memories = [
-    { src: "/memories/recuerdo-1.jpeg", alt: "Lucas y Coty mostrando sus anillos", caption: "Un recuerdo especial" },
-    { src: "/memories/recuerdo-2.jpeg", alt: "Lucas y Coty caminando juntos en el campo", caption: "Una tarde juntos" },
-    { src: "/memories/recuerdo-3.jpeg", alt: "Lucas y Coty abrazados al aire libre", caption: "Un abrazo que lo dice todo" },
-    { src: "/memories/recuerdo-4.jpeg", alt: "Las manos de Lucas y Coty con sus anillos", caption: "Un sí para toda la vida" },
-  ];
-  const changeMemory = (direction) => {
-    setMemoryIndex((current) => (current + direction + memories.length) % memories.length);
   };
 
   const openRsvpPage = (event) => {
@@ -428,17 +466,19 @@ function App() {
   if (showEasterEggPage) {
     return (
       <main className="not-found-page">
-        <section className="not-found-card" aria-labelledby="not-found-title">
-          <p className="small-title">LUCAS &amp; COTY · PRÓXIMAMENTE</p>
+        <section className="not-found-card parody-card" aria-labelledby="not-found-title">
+          <p className="small-title">EDICIÓN EXAGERADAMENTE ESPECIAL · 17.04.27</p>
           <p className="not-found-code" aria-label="Error 404">404</p>
-          <h1 id="not-found-title">Este rincón está en construcción</h1>
-          <p className="not-found-copy">El easter egg completo llegará más adelante. Mientras tanto, un perrito baila para vos.</p>
-          <img
-            className="not-found-dog"
-            src="https://media.tenor.com/ugw8PESrI7sAAAAC/shiba-dog-jump.gif"
-            alt="Un perrito Shiba Inu bailando"
-          />
-          <a className="not-found-credit" href="https://tenor.com/view/shiba-dog-jump-dance-cute-dog-gif-15957050" target="_blank" rel="noopener noreferrer">GIF vía Tenor</a>
+          <h1 id="not-found-title">La invitación que se nos fue de las manos</h1>
+          <p className="not-found-copy">Una producción épica, dramática y totalmente desproporcionada para invitarte a nuestra boda. Subí el volumen y disfrutá el espectáculo.</p>
+          <div className="parody-video-frame">
+            <span className="parody-video-label">ESTRENO MUNDIAL</span>
+            <video className="parody-video" controls playsInline preload="metadata" aria-label="Video parodia de la invitación de Lucas y Coty">
+              <source src="/videos/invitacion-parodia.mp4" type="video/mp4" />
+              Tu navegador no puede reproducir este video.
+            </video>
+          </div>
+          <p className="parody-video-caption">Una obra maestra innecesariamente espectacular™</p>
           <a className="confirmation-button not-found-return" href="/#inicio" onClick={returnToInvitation}>VOLVER A LA INVITACIÓN</a>
         </section>
       </main>
@@ -578,20 +618,22 @@ function App() {
         <p className="small-title">UN POQUITO DE NOSOTROS</p>
         <h2 id="memories-title">Nuestra historia</h2>
         <p className="memories-intro">Algunos momentos que queremos compartir con vos.</p>
-
         <div className="memory-carousel" aria-roledescription="carrusel" aria-label="Fotos de Lucas y Coty">
-          <button className="memory-arrow" type="button" onClick={() => changeMemory(-1)} aria-label="Foto anterior">‹</button>
+          {memories.length > 1 && <button className="memory-arrow" type="button" onClick={() => changeMemory(-1)} aria-label="Foto anterior">‹</button>}
           <figure className={`memory-frame memory-frame-${memoryIndex + 1}`} aria-live="polite">
             <img className="memory-photo" src={memories[memoryIndex].src} alt={memories[memoryIndex].alt} />
-            <figcaption>{memories[memoryIndex].caption}</figcaption>
+            <figcaption>
+              <span>{memories[memoryIndex].caption}</span>
+              {memories[memoryIndex].date && <time>{memories[memoryIndex].date}</time>}
+            </figcaption>
           </figure>
-          <button className="memory-arrow" type="button" onClick={() => changeMemory(1)} aria-label="Foto siguiente">›</button>
+          {memories.length > 1 && <button className="memory-arrow" type="button" onClick={() => changeMemory(1)} aria-label="Foto siguiente">›</button>}
         </div>
-        <div className="memory-dots" aria-label={`Foto ${memoryIndex + 1} de ${memories.length}`}>
+        {memories.length > 1 && <div className="memory-dots" aria-label={`Foto ${memoryIndex + 1} de ${memories.length}`}>
           {memories.map((memory, index) => (
             <button key={memory.caption} type="button" className={index === memoryIndex ? "active" : ""} aria-label={`Ver foto: ${memory.caption}`} aria-current={index === memoryIndex ? "true" : undefined} onClick={() => setMemoryIndex(index)} />
           ))}
-        </div>
+        </div>}
         <a className="section-jump" href="#tarjeta" onClick={(event) => navigateToSection(event, "tarjeta")} aria-label="Ir a la tarjeta">
           <b aria-hidden="true">↓</b>
         </a>
