@@ -109,6 +109,7 @@ function App() {
   const [copied, setCopied] = useState(false);
   const [copyStatus, setCopyStatus] = useState(null);
   const [visibleSections, setVisibleSections] = useState({});
+  const [memoryIndex, setMemoryIndex] = useState(0);
   const [easterEggDismissed, setEasterEggDismissed] = useState(false);
   const [attendance, setAttendance] = useState("");
   const [hasCompanion, setHasCompanion] = useState("no");
@@ -222,6 +223,16 @@ function App() {
       setCopied(false);
       setCopyStatus(null);
     }, 3000);
+  };
+
+  const memories = [
+    { src: "/memories/recuerdo-1.jpeg", alt: "Lucas y Coty mostrando sus anillos", caption: "Un recuerdo especial" },
+    { src: "/memories/recuerdo-2.jpeg", alt: "Lucas y Coty caminando juntos en el campo", caption: "Una tarde juntos" },
+    { src: "/memories/recuerdo-3.jpeg", alt: "Lucas y Coty abrazados al aire libre", caption: "Un abrazo que lo dice todo" },
+    { src: "/memories/recuerdo-4.jpeg", alt: "Las manos de Lucas y Coty con sus anillos", caption: "Un sí para toda la vida" },
+  ];
+  const changeMemory = (direction) => {
+    setMemoryIndex((current) => (current + direction + memories.length) % memories.length);
   };
 
   const openRsvpPage = (event) => {
@@ -557,7 +568,31 @@ function App() {
           <div className="ornament-divider"><span></span><b>♥</b><span></span></div>
         </section>
 
-        <a className="section-jump" href="#tarjeta" onClick={(event) => navigateToSection(event, "tarjeta")} aria-label="Ir a Nos encantaría compartir este día con vos">
+        <a className="section-jump" href="#historia" onClick={(event) => navigateToSection(event, "historia")} aria-label="Ir a Nuestra historia">
+          <b aria-hidden="true">↓</b>
+        </a>
+      </section>
+
+      {/* GALERÍA */}
+      <section className={`memories-section reveal ${visibleSections.historia ? "visible" : ""}`} id="historia" aria-labelledby="memories-title">
+        <p className="small-title">UN POQUITO DE NOSOTROS</p>
+        <h2 id="memories-title">Nuestra historia</h2>
+        <p className="memories-intro">Algunos momentos que queremos compartir con vos.</p>
+
+        <div className="memory-carousel" aria-roledescription="carrusel" aria-label="Fotos de Lucas y Coty">
+          <button className="memory-arrow" type="button" onClick={() => changeMemory(-1)} aria-label="Foto anterior">‹</button>
+          <figure className={`memory-frame memory-frame-${memoryIndex + 1}`} aria-live="polite">
+            <img className="memory-photo" src={memories[memoryIndex].src} alt={memories[memoryIndex].alt} />
+            <figcaption>{memories[memoryIndex].caption}</figcaption>
+          </figure>
+          <button className="memory-arrow" type="button" onClick={() => changeMemory(1)} aria-label="Foto siguiente">›</button>
+        </div>
+        <div className="memory-dots" aria-label={`Foto ${memoryIndex + 1} de ${memories.length}`}>
+          {memories.map((memory, index) => (
+            <button key={memory.caption} type="button" className={index === memoryIndex ? "active" : ""} aria-label={`Ver foto: ${memory.caption}`} aria-current={index === memoryIndex ? "true" : undefined} onClick={() => setMemoryIndex(index)} />
+          ))}
+        </div>
+        <a className="section-jump" href="#tarjeta" onClick={(event) => navigateToSection(event, "tarjeta")} aria-label="Ir a la tarjeta">
           <b aria-hidden="true">↓</b>
         </a>
       </section>
