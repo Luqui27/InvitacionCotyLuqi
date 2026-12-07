@@ -108,13 +108,6 @@ function InvitationMusicControl() {
     audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + seconds));
   };
 
-  const formatTime = (time) => {
-    if (!Number.isFinite(time)) return "0:00";
-    const minutes = Math.floor(time / 60);
-    const seconds = Math.floor(time % 60).toString().padStart(2, "0");
-    return `${minutes}:${seconds}`;
-  };
-
   return (
     <div className="music-player" aria-label="Reproductor de música">
       <audio
@@ -129,10 +122,6 @@ function InvitationMusicControl() {
         onDurationChange={(event) => setDuration(event.currentTarget.duration)}
         onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
       />
-      <div className="music-player-heading">
-        <span className="music-player-label">MÚSICA</span>
-        <span className="music-player-track">Motivos <i>·</i> Abel Pintos</span>
-      </div>
       <input
         className="music-progress"
         type="range"
@@ -148,8 +137,7 @@ function InvitationMusicControl() {
         aria-label="Progreso de la canción"
       />
       <div className="music-player-controls">
-        <span className="music-time">{formatTime(currentTime)}</span>
-        <button className="music-skip" type="button" onClick={() => seekBy(-10)} aria-label="Retroceder 10 segundos">↶<small>10</small></button>
+        <button className="music-skip" type="button" onClick={() => seekBy(-10)} aria-label="Retroceder 10 segundos"><span aria-hidden="true">⏪</span></button>
         <button
           className="music-toggle"
           type="button"
@@ -159,8 +147,7 @@ function InvitationMusicControl() {
         >
           <span aria-hidden="true">{isPlaying ? "Ⅱ" : "▶"}</span>
         </button>
-        <button className="music-skip" type="button" onClick={() => seekBy(10)} aria-label="Avanzar 10 segundos">↷<small>10</small></button>
-        <span className="music-time">{formatTime(duration)}</span>
+        <button className="music-skip" type="button" onClick={() => seekBy(10)} aria-label="Avanzar 10 segundos"><span aria-hidden="true">⏩</span></button>
       </div>
     </div>
   );

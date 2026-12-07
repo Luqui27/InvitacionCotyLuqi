@@ -85,21 +85,14 @@ a { color: inherit; }
 .site-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: var(--sage); transition: right .25s ease; }
 .site-nav a:hover::after, .site-nav a[aria-current="page"]::after { right: 0; }
 .site-nav a:hover { color: var(--taupe); }
-.music-player { width: min(100%, 410px); margin: 13px auto 8px; padding: 12px 16px 10px; border: 1px solid rgba(98,104,88,.32); border-radius: 8px; color: var(--olive); background: rgba(251,248,241,.68); box-shadow: 0 4px 16px rgba(76,64,46,.08); }
-.music-player-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-.music-player-label { font-size: .58rem; font-weight: 600; letter-spacing: 2.2px; }
-.music-player-track { overflow: hidden; color: #484b41; font-family: var(--serif); font-size: .88rem; text-overflow: ellipsis; white-space: nowrap; }
-.music-player-track i { color: var(--sand); font-style: normal; }
-.music-progress { display: block; width: 100%; height: 15px; margin: 5px 0 1px; accent-color: var(--olive); cursor: pointer; }
-.music-player-controls { display: grid; grid-template-columns: 1fr 34px 44px 34px 1fr; align-items: center; justify-items: center; gap: 12px; }
-.music-time { color: #65685d; font-family: var(--serif); font-size: .67rem; font-variant-numeric: tabular-nums; }
-.music-time:first-child { justify-self: start; }
-.music-time:last-child { justify-self: end; }
-.music-skip { position: relative; width: 34px; height: 34px; padding: 0; border: 0; color: var(--olive); background: transparent; cursor: pointer; font-family: Georgia, serif; font-size: 1.55rem; line-height: 1; }
+.music-player { width: min(100%, 330px); margin: 12px auto 7px; padding: 0 8px; color: var(--olive); }
+.music-progress { display: block; width: 100%; height: 13px; margin: 0 0 2px; accent-color: var(--olive); cursor: pointer; }
+.music-player-controls { display: flex; align-items: center; justify-content: center; gap: 21px; }
+.music-skip { position: relative; width: 36px; height: 36px; padding: 0; border: 0; color: var(--olive); background: transparent; cursor: pointer; font-family: Georgia, serif; font-size: 1.65rem; line-height: 1; }
 .music-skip small { position: absolute; inset: 12px 0 auto; font-family: "Montserrat", sans-serif; font-size: .44rem; font-weight: 600; }
-.music-toggle { display: grid; width: 44px; height: 44px; place-items: center; padding: 0 0 0 2px; border: 1px solid var(--olive); border-radius: 50%; color: var(--paper-light); background: var(--olive); box-shadow: 0 3px 10px rgba(65,58,45,.18); cursor: pointer; font-family: "Montserrat", sans-serif; font-size: .9rem; font-weight: 600; transition: background .2s ease, transform .2s ease; }
+.music-toggle { display: grid; width: 42px; height: 42px; place-items: center; padding: 0 0 0 2px; border: 0; border-radius: 50%; color: var(--olive); background: transparent; cursor: pointer; font-family: "Montserrat", sans-serif; font-size: 1.15rem; font-weight: 600; transition: transform .2s ease; }
 .music-toggle[aria-pressed="true"] { padding-left: 0; }
-.music-toggle:hover { background: var(--sage); transform: scale(1.04); }
+.music-toggle:hover, .music-skip:hover { transform: scale(1.08); }
 .music-toggle:focus-visible, .music-skip:focus-visible, .music-progress:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
 .subtitle, .small-title {
   margin: 0;
@@ -609,10 +602,8 @@ a { color: inherit; }
   .companion-comment, .rsvp-attendance, .rsvp-form > .rsvp-field:has(select), .companion-fields, .rsvp-form > .confirmation-button { grid-column: 1; }
   .site-nav { top: 18px; gap: 4px; padding: 0 8px; }
   .site-nav a { min-height: 42px; display: flex; align-items: center; font-size: .52rem; letter-spacing: .15px; }
-  .music-player { width: min(100%, 370px); margin-top: 9px; padding: 10px 13px 8px; }
-  .music-player-controls { gap: 8px; }
-  .music-player-track { font-size: .82rem; }
-  .music-player-label { font-size: .54rem; letter-spacing: 1.7px; }
+  .music-player { width: min(100%, 330px); margin-top: 8px; }
+  .music-player-controls { gap: 18px; }
   .hero .hero-upper-left-floral { width: min(32vw, 138px); height: min(31vw, 132px); }
   .hero { padding-right: 14px; padding-left: 14px; }
   .subtitle, .small-title { font-size: .62rem; letter-spacing: 2.7px; }
