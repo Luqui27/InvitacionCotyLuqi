@@ -85,6 +85,9 @@ a { color: inherit; }
 .site-nav a::after { content: ""; position: absolute; left: 0; right: 100%; bottom: 0; height: 1px; background: var(--sage); transition: right .25s ease; }
 .site-nav a:hover::after, .site-nav a[aria-current="page"]::after { right: 0; }
 .site-nav a:hover { color: var(--taupe); }
+.music-toggle { position: fixed; z-index: 40; top: 14px; right: max(14px, env(safe-area-inset-right)); display: grid; width: 42px; height: 42px; place-items: center; padding: 0; border: 1px solid var(--olive); border-radius: 50%; color: var(--paper-light); background: var(--olive); box-shadow: 0 3px 12px rgba(65,58,45,.18); cursor: pointer; font-family: "Montserrat", sans-serif; font-size: .78rem; font-weight: 600; transition: background .2s ease, transform .2s ease; }
+.music-toggle:hover { background: var(--sage); transform: scale(1.04); }
+.music-toggle:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
 .subtitle, .small-title {
   margin: 0;
   color: var(--olive);
@@ -144,6 +147,30 @@ a { color: inherit; }
 .event-card h3 { margin: 0 0 7px; color: var(--olive); font-family: var(--serif); font-size: .96rem; font-weight: 600; letter-spacing: 1.4px; text-transform: uppercase; }
 .event-card p, .event-card small { margin: 0; color: #484b41; font-family: var(--serif); font-size: 1rem; font-weight: 500; line-height: 1.45; }
 .event-card small { margin-top: 3px; }
+.event-item-two .venue-name { margin: 0 0 3px; color: var(--olive); font-size: .95rem; font-weight: 600; letter-spacing: .7px; text-transform: uppercase; }
+.event-item-two .event-address { max-width: 235px; margin: 0; font-size: .78rem; line-height: 1.35; }
+.event-item-two .event-time-row { display: flex; width: 100%; flex-direction: column; align-items: center; justify-content: flex-start; margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--line); }
+.event-item-two .event-time-row .event-icon { flex: 0 0 22px; width: 22px; height: 22px; margin: 0 0 4px; }
+.event-item-two .event-time-heading { margin: 0 0 2px; }
+.event-item-two .event-hour { color: var(--olive); font-family: var(--serif); font-size: 1.3rem; font-weight: 600; line-height: 1.2; }
+.event-item-two .event-time-label { margin: 2px 0 0; color: #484b41; font-size: .78rem; line-height: 1.25; }
+.venue-photo { display: block; width: min(100%, 210px); height: 76px; margin: 2px 0 5px; border-radius: 4px; object-fit: cover; }
+.map-preview { width: min(100%, 220px); height: 82px; margin: 2px 0 0; overflow: hidden; border: 1px solid var(--line); border-radius: 4px; }
+.map-preview img { display: block; width: 155%; max-width: none; height: auto; transform: translate(-7%, -8%); }
+.event-item-four .attire-style { margin: 0 0 5px; color: var(--olive); font-family: var(--serif); font-size: 1.12rem; font-weight: 500; letter-spacing: 2px; line-height: 1.2; }
+.event-item-four .attire-note { max-width: 235px; margin: 0; font-size: .82rem; line-height: 1.4; }
+.attire-swatches { display: flex; align-items: center; justify-content: center; gap: 18px; margin-top: 9px; }
+.attire-swatch-item { display: inline-flex; align-items: center; gap: 5px; color: var(--olive); font-family: var(--serif); font-size: .78rem; }
+.attire-swatch { width: 13px; height: 13px; flex: 0 0 13px; border: 1px solid rgba(98,104,88,.45); border-radius: 50%; }
+.attire-swatch-bride { background: #fff; }
+.attire-swatch-groom { background: var(--olive); }
+.date-calendar { width: min(100%, 176px); margin: 0 auto; }
+.date-calendar-month { display: block; margin: 0 0 2px; color: var(--olive); font-family: var(--serif); font-size: .72rem; font-weight: 600; letter-spacing: .12em; }
+.date-calendar table { width: 100%; border-collapse: separate; border-spacing: 1px 0; table-layout: fixed; }
+.date-calendar th { height: 17px; color: var(--taupe); font-family: var(--serif); font-size: .62rem; font-weight: 600; }
+.date-calendar td { position: relative; height: 20px; padding: 0; color: #484b41; font-family: var(--serif); font-size: .7rem; font-weight: 500; text-align: center; }
+.date-calendar td.date-calendar-wedding { border-radius: 50%; color: var(--paper-light); background: var(--olive); font-weight: 700; }
+.date-calendar-heart { position: absolute; z-index: 1; top: -9px; right: -5px; color: var(--taupe); font-family: sans-serif; font-size: 1rem; font-weight: 700; line-height: 1; text-shadow: 0 0 2px var(--paper-light); }
 .map-button { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; margin-top: 9px; padding: 8px 15px; border: 1px solid var(--sage); border-radius: 3px; color: var(--olive); background: rgba(255,255,255,.24); cursor: pointer; font-family: "Montserrat", sans-serif; font-size: .68rem; font-weight: 500; letter-spacing: 1.1px; text-decoration: none; transition: color .2s, background .2s, transform .2s; }
 .map-button:hover { color: var(--paper-light); background: var(--olive); transform: translateY(-2px); }
 .map-options { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
@@ -320,7 +347,7 @@ a { color: inherit; }
   font-size: 1.65rem;
   line-height: 1;
 }
-.easter-popup > a { color: inherit; text-decoration: none; }
+.easter-popup > a { color: inherit; font-family: "Montserrat", sans-serif; font-size: .78rem; font-weight: 600; letter-spacing: 4px; line-height: 1.25; text-decoration: none; }
 .easter-popup > a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .easter-popup > a:focus-visible { outline: 2px solid var(--paper-light); outline-offset: 4px; }
 .easter-popup button {
@@ -569,6 +596,7 @@ a { color: inherit; }
   .companion-comment, .rsvp-attendance, .rsvp-form > .rsvp-field:has(select), .companion-fields, .rsvp-form > .confirmation-button { grid-column: 1; }
   .site-nav { top: 18px; gap: 4px; padding: 0 8px; }
   .site-nav a { min-height: 42px; display: flex; align-items: center; font-size: .52rem; letter-spacing: .15px; }
+  .music-toggle { top: 66px; right: 10px; width: 38px; height: 38px; }
   .hero .hero-upper-left-floral { width: min(32vw, 138px); height: min(31vw, 132px); }
   .hero { padding-right: 14px; padding-left: 14px; }
   .subtitle, .small-title { font-size: .62rem; letter-spacing: 2.7px; }
@@ -608,6 +636,7 @@ a { color: inherit; }
   .alias-box strong { font-size: 1.55rem; overflow-wrap: anywhere; }
   .alias-box button, .confirmation-button { font-size: .72rem; }
   .easter-popup { right: 12px; bottom: 12px; padding: 10px 10px 10px 14px; font-size: 1.35rem; }
+  .easter-popup > a { font-size: .62rem; letter-spacing: 2.7px; }
   .easter-popup button { width: 34px; height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -25,6 +25,7 @@ function EventIcon({ type }) {
   const paths = {
     calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 17h.01M12 17h.01" /></>,
     pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
+    clock: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></>,
     map: <><path d="m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3V6Z" /><path d="M9 3v15m6-12v15" /><path d="M12 8a2 2 0 1 0 4 0c0-1.1-.9-2-2-2s-2 .9-2 2Zm2 2 2 2" /></>,
     attire: <><path d="M3 14.5 12 8l9 6.5-1.5 2.2L12 12l-7.5 4.7L3 14.5Z" /><path d="M12 8a2.2 2.2 0 1 0-2.2-2.2" /></>,
     gift: <><rect x="3" y="8" width="18" height="13" rx="1" /><path d="M12 8v13M2 12h20M12 8H7.5a2.5 2.5 0 1 1 2.5-2.5V8Zm0 0h4.5A2.5 2.5 0 1 0 14 5.5V8Z" /></>,
@@ -81,6 +82,48 @@ function MapChooser() {
   );
 }
 
+function InvitationMusicControl() {
+  const [isPlaying, setIsPlaying] = useState(false);
+  const audioRef = useRef(null);
+
+  const togglePlayback = async () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      try {
+        await audio.play();
+      } catch {
+        setIsPlaying(false);
+      }
+    } else {
+      audio.pause();
+    }
+  };
+
+  return (
+    <>
+      <audio
+        ref={audioRef}
+        src="/audio/motivos-abel-pintos.mp3"
+        preload="none"
+        loop
+        onPlay={() => setIsPlaying(true)}
+        onPause={() => setIsPlaying(false)}
+        onEnded={() => setIsPlaying(false)}
+      />
+      <button
+        className="music-toggle"
+        type="button"
+        onClick={togglePlayback}
+        aria-label={isPlaying ? "Pausar música" : "Reproducir música"}
+        aria-pressed={isPlaying}
+      >
+        <span aria-hidden="true">{isPlaying ? "Ⅱ" : "▶"}</span>
+      </button>
+    </>
+  );
+}
+
 function navigateToSection(event, sectionId) {
   event.preventDefault();
   const section = document.getElementById(sectionId);
@@ -94,7 +137,7 @@ function navigateToSection(event, sectionId) {
 }
 
 function App() {
-  const weddingDate = new Date("2027-04-17T20:00:00");
+  const weddingDate = new Date("2027-04-17T18:00:00-03:00");
   const [showRsvpPage, setShowRsvpPage] = useState(() => window.location.pathname === "/confirmar");
   const [showAdminPage, setShowAdminPage] = useState(() => window.location.pathname === "/admin");
   const [showEasterEggPage, setShowEasterEggPage] = useState(() => window.location.pathname === "/404");
@@ -517,6 +560,8 @@ function App() {
     <>
     <main className="invitation">
 
+      <InvitationMusicControl />
+
       {/* PORTADA */}
 
       <section className="hero" id="inicio">
@@ -567,29 +612,61 @@ function App() {
         <div className="event-card">
           <div className="event-item event-item-one">
             <EventIcon type="calendar" />
-            <h3>Fecha</h3>
-            <p>17 de abril de 2027</p>
+            <div className="date-calendar">
+              <strong className="date-calendar-month">ABRIL 2027</strong>
+              <table aria-label="Calendario de abril de 2027">
+                <thead>
+                  <tr>
+                    <th abbr="Lunes" scope="col">L</th>
+                    <th abbr="Martes" scope="col">M</th>
+                    <th abbr="Miércoles" scope="col">M</th>
+                    <th abbr="Jueves" scope="col">J</th>
+                    <th abbr="Viernes" scope="col">V</th>
+                    <th abbr="Sábado" scope="col">S</th>
+                    <th abbr="Domingo" scope="col">D</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td aria-hidden="true"></td><td aria-hidden="true"></td><td aria-hidden="true"></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
+                  <tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
+                  <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td className="date-calendar-wedding" aria-label="Sábado 17 de abril de 2027"><span>17</span><span className="date-calendar-heart" aria-hidden="true">♥</span></td><td>18</td></tr>
+                  <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
+                  <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td aria-hidden="true"></td><td aria-hidden="true"></td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div className="event-item event-item-two">
             <EventIcon type="pin" />
             <h3>Lugar</h3>
-            <p>La Zoraida Eventos</p>
-            <small>Pasaje Güemes y Cochabamba<br />Tafí Viejo, Tucumán</small>
+            <p className="venue-name">La Zoraida Eventos</p>
+            <small className="event-address">Pasaje Güemes y Cochabamba – Tafí Viejo, Tucumán</small>
+            <div className="event-time-row">
+              <EventIcon type="clock" />
+              <h3 className="event-time-heading">Horario</h3>
+              <time className="event-hour" dateTime="18:00">18:00 hs</time>
+            </div>
           </div>
 
           <div className="event-item event-item-three">
             <EventIcon type="map" />
             <h3>Cómo llegar</h3>
-            <p>Elegí tu app de mapas</p>
+            <div className="map-preview">
+              <img src="/mapa-la-zoraida.png" alt="Mapa de Tafí Viejo con La Zoraida Eventos marcada" />
+            </div>
             <MapChooser />
           </div>
 
           <div className="event-item event-item-four">
             <EventIcon type="attire" />
             <h3>Código de vestimenta</h3>
-            <p>Elegante</p>
-            <small>Ella: blanco<br />Él: verde oliva</small>
+            <strong className="attire-style">ELEGANTE</strong>
+            <p className="attire-note">Tené en cuenta que el color blanco está reservado para la novia y el verde para el novio.</p>
+            <div className="attire-swatches" aria-label="Colores reservados: blanco para la novia y verde oliva para el novio">
+              <span className="attire-swatch-item"><i className="attire-swatch attire-swatch-bride" aria-hidden="true" />Novia</span>
+              <span className="attire-swatch-item"><i className="attire-swatch attire-swatch-groom" aria-hidden="true" />Novio</span>
+            </div>
           </div>
 
         </div>
@@ -721,7 +798,7 @@ function App() {
         </div>
         {!easterEggDismissed && (
           <aside className="easter-popup">
-            <a href="/404" onClick={openEasterEggPage}>tocame papi</a>
+            <a href="/404" onClick={openEasterEggPage}>BONUS TRACK</a>
             <button type="button" aria-label="Cerrar easter egg" onClick={() => setEasterEggDismissed(true)}>×</button>
           </aside>
         )}
