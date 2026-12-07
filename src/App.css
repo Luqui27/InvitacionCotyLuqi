@@ -87,13 +87,11 @@ a { color: inherit; }
 .site-nav a:hover { color: var(--taupe); }
 .music-player { width: min(100%, 330px); margin: 12px auto 7px; padding: 0 8px; color: var(--olive); }
 .music-progress { display: block; width: 100%; height: 13px; margin: 0 0 2px; accent-color: var(--olive); cursor: pointer; }
-.music-player-controls { display: flex; align-items: center; justify-content: center; gap: 21px; }
-.music-skip { position: relative; width: 36px; height: 36px; padding: 0; border: 0; color: var(--olive); background: transparent; cursor: pointer; font-family: Georgia, serif; font-size: 1.65rem; line-height: 1; }
-.music-skip small { position: absolute; inset: 12px 0 auto; font-family: "Montserrat", sans-serif; font-size: .44rem; font-weight: 600; }
+.music-player-controls { display: flex; align-items: center; justify-content: center; }
 .music-toggle { display: grid; width: 42px; height: 42px; place-items: center; padding: 0 0 0 2px; border: 0; border-radius: 50%; color: var(--olive); background: transparent; cursor: pointer; font-family: "Montserrat", sans-serif; font-size: 1.15rem; font-weight: 600; transition: transform .2s ease; }
 .music-toggle[aria-pressed="true"] { padding-left: 0; }
-.music-toggle:hover, .music-skip:hover { transform: scale(1.08); }
-.music-toggle:focus-visible, .music-skip:focus-visible, .music-progress:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
+.music-toggle:hover { transform: scale(1.08); }
+.music-toggle:focus-visible, .music-progress:focus-visible { outline: 2px solid var(--sand); outline-offset: 3px; }
 .subtitle, .small-title {
   margin: 0;
   color: var(--olive);
@@ -603,7 +601,6 @@ a { color: inherit; }
   .site-nav { top: 18px; gap: 4px; padding: 0 8px; }
   .site-nav a { min-height: 42px; display: flex; align-items: center; font-size: .52rem; letter-spacing: .15px; }
   .music-player { width: min(100%, 330px); margin-top: 8px; }
-  .music-player-controls { gap: 18px; }
   .hero .hero-upper-left-floral { width: min(32vw, 138px); height: min(31vw, 132px); }
   .hero { padding-right: 14px; padding-left: 14px; }
   .subtitle, .small-title { font-size: .62rem; letter-spacing: 2.7px; }

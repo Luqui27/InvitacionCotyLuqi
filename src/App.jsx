@@ -102,12 +102,6 @@ function InvitationMusicControl() {
     }
   };
 
-  const seekBy = (seconds) => {
-    const audio = audioRef.current;
-    if (!audio) return;
-    audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + seconds));
-  };
-
   return (
     <div className="music-player" aria-label="Reproductor de música">
       <audio
@@ -137,7 +131,6 @@ function InvitationMusicControl() {
         aria-label="Progreso de la canción"
       />
       <div className="music-player-controls">
-        <button className="music-skip" type="button" onClick={() => seekBy(-10)} aria-label="Retroceder 10 segundos"><span aria-hidden="true">⏪</span></button>
         <button
           className="music-toggle"
           type="button"
@@ -147,7 +140,6 @@ function InvitationMusicControl() {
         >
           <span aria-hidden="true">{isPlaying ? "Ⅱ" : "▶"}</span>
         </button>
-        <button className="music-skip" type="button" onClick={() => seekBy(10)} aria-label="Avanzar 10 segundos"><span aria-hidden="true">⏩</span></button>
       </div>
     </div>
   );
