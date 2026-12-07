@@ -33,6 +33,14 @@ function EventIcon({ type }) {
   return <svg className="event-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[type]}</svg>;
 }
 
+function HeartIcon({ className = "" }) {
+  return (
+    <svg className={className} viewBox="0 0 20 18" fill="currentColor" aria-hidden="true">
+      <path d="M10 17.4 2.1 9.7A4.7 4.7 0 0 1 8.8 3l1.2 1.2L11.2 3a4.7 4.7 0 0 1 6.7 6.7L10 17.4Z" />
+    </svg>
+  );
+}
+
 function MapChooser() {
   const [isOpen, setIsOpen] = useState(false);
   const triggerRef = useRef(null);
@@ -138,7 +146,9 @@ function InvitationMusicControl() {
           aria-label={isPlaying ? "Pausar música" : "Reproducir música"}
           aria-pressed={isPlaying}
         >
-          <span aria-hidden="true">{isPlaying ? "Ⅱ" : "▶"}</span>
+          <svg className="music-action-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            {isPlaying ? <><rect x="6" y="5" width="4" height="14" rx="1" /><rect x="14" y="5" width="4" height="14" rx="1" /></> : <path d="M7 4.9c0-.78.86-1.25 1.52-.82l11.02 7.1a.98.98 0 0 1 0 1.64l-11.02 7.1A.98.98 0 0 1 7 19.1V4.9Z" />}
+          </svg>
         </button>
       </div>
     </div>
@@ -649,7 +659,7 @@ function App() {
                 <tbody>
                   <tr><td aria-hidden="true"></td><td aria-hidden="true"></td><td aria-hidden="true"></td><td>1</td><td>2</td><td>3</td><td>4</td></tr>
                   <tr><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td></tr>
-                  <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td className="date-calendar-wedding" aria-label="Sábado 17 de abril de 2027"><span>17</span><span className="date-calendar-heart" aria-hidden="true">♥</span></td><td>18</td></tr>
+                  <tr><td>12</td><td>13</td><td>14</td><td>15</td><td>16</td><td className="date-calendar-wedding" aria-label="Sábado 17 de abril de 2027"><span>17</span><span className="date-calendar-heart"><HeartIcon /></span></td><td>18</td></tr>
                   <tr><td>19</td><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td></tr>
                   <tr><td>26</td><td>27</td><td>28</td><td>29</td><td>30</td><td aria-hidden="true"></td><td aria-hidden="true"></td></tr>
                 </tbody>
@@ -702,7 +712,7 @@ function App() {
             <div><strong>{String(timeLeft.seconds).padStart(2, "0")}</strong><span>SEGUNDOS</span></div>
           </div>
           <p className="countdown-note">La cuenta regresiva ya empezó</p>
-          <div className="ornament-divider"><span></span><b>♥</b><span></span></div>
+          <div className="ornament-divider"><span></span><HeartIcon className="ornament-heart" /><span></span></div>
         </section>
 
         <a className="section-jump" href="#historia" onClick={(event) => navigateToSection(event, "historia")} aria-label="Ir a Nuestra historia">
