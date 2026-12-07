@@ -84,6 +84,8 @@ function MapChooser() {
 
 function InvitationMusicControl() {
   const [isPlaying, setIsPlaying] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
   const audioRef = useRef(null);
 
   const togglePlayback = async () => {
@@ -100,27 +102,67 @@ function InvitationMusicControl() {
     }
   };
 
+  const seekBy = (seconds) => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + seconds));
+  };
+
+  const formatTime = (time) => {
+    if (!Number.isFinite(time)) return "0:00";
+    const minutes = Math.floor(time / 60);
+    const seconds = Math.floor(time % 60).toString().padStart(2, "0");
+    return `${minutes}:${seconds}`;
+  };
+
   return (
-    <>
+    <div className="music-player" aria-label="Reproductor de música">
       <audio
         ref={audioRef}
         src="/audio/motivos-abel-pintos.mp3"
-        preload="none"
+        preload="metadata"
         loop
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
         onEnded={() => setIsPlaying(false)}
+        onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)}
+        onDurationChange={(event) => setDuration(event.currentTarget.duration)}
+        onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
       />
-      <button
-        className="music-toggle"
-        type="button"
-        onClick={togglePlayback}
-        aria-label={isPlaying ? "Pausar música" : "Reproducir música"}
-        aria-pressed={isPlaying}
-      >
-        <span aria-hidden="true">{isPlaying ? "Ⅱ" : "▶"}</span>
-      </button>
-    </>
+      <div className="music-player-heading">
+        <span className="music-player-label">MÚSICA</span>
+        <span className="music-player-track">Motivos <i>·</i> Abel Pintos</span>
+      </div>
+      <input
+        className="music-progress"
+        type="range"
+        min="0"
+        max={duration || 100}
+        step="0.1"
+        value={duration ? Math.min(currentTime, duration) : 0}
+        onChange={(event) => {
+          const nextTime = Number(event.currentTarget.value);
+          setCurrentTime(nextTime);
+          if (audioRef.current && duration) audioRef.current.currentTime = nextTime;
+        }}
+        aria-label="Progreso de la canción"
+      />
+      <div className="music-player-controls">
+        <span className="music-time">{formatTime(currentTime)}</span>
+        <button className="music-skip" type="button" onClick={() => seekBy(-10)} aria-label="Retroceder 10 segundos">↶<small>10</small></button>
+        <button
+          className="music-toggle"
+          type="button"
+          onClick={togglePlayback}
+          aria-label={isPlaying ? "Pausar música" : "Reproducir música"}
+          aria-pressed={isPlaying}
+        >
+          <span aria-hidden="true">{isPlaying ? "Ⅱ" : "▶"}</span>
+        </button>
+        <button className="music-skip" type="button" onClick={() => seekBy(10)} aria-label="Avanzar 10 segundos">↷<small>10</small></button>
+        <span className="music-time">{formatTime(duration)}</span>
+      </div>
+    </div>
   );
 }
 
@@ -560,8 +602,6 @@ function App() {
     <>
     <main className="invitation">
 
-      <InvitationMusicControl />
-
       {/* PORTADA */}
 
       <section className="hero" id="inicio">
@@ -585,6 +625,7 @@ function App() {
             </div>
 
           <p className="message">Tenemos el placer de invitarte a compartir uno de los días más importantes de nuestras vidas.</p>
+          <InvitationMusicControl />
           <a className="discover-button" href="#detalles" onClick={(event) => navigateToSection(event, "detalles")} aria-label="Ir a Una nueva historia comienza">
             <span aria-hidden="true">↓</span>
           </a>
