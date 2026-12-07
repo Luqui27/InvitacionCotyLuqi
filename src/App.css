@@ -247,6 +247,8 @@ a { color: inherit; }
 .memory-frame-7 { transform: rotate(-.8deg); }
 .memory-photo { display: block; width: auto; max-width: 100%; height: auto; max-height: min(58svh, 600px); margin: 0 auto; object-fit: contain; object-position: center; }
 .memory-frame figcaption { display: flex; flex-direction: column; gap: 4px; padding-top: 12px; color: var(--olive); font-family: var(--script); font-size: 1.65rem; font-weight: 600; }
+.memory-frame figcaption span:not(.memory-caption-long) { white-space: nowrap; }
+.memory-frame figcaption .memory-caption-long { text-wrap: balance; }
 .memory-frame figcaption time { color: var(--taupe); font-family: var(--serif); font-size: .88rem; font-weight: 500; letter-spacing: .12em; }
 .memory-dots { display: flex; justify-content: center; gap: 10px; margin: 18px 0 0; }
 .memory-dots button { width: 9px; height: 9px; padding: 0; border: 1px solid var(--sage); border-radius: 50%; background: transparent; cursor: pointer; transition: transform .2s ease, background .2s ease; }
@@ -351,8 +353,9 @@ a { color: inherit; }
   font-size: 1.65rem;
   line-height: 1;
 }
-.easter-popup > a { color: inherit; font-family: "Montserrat", sans-serif; font-size: .78rem; font-weight: 600; letter-spacing: 4px; line-height: 1.25; text-decoration: none; }
-.easter-popup > a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.easter-popup > a { position: relative; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; padding: 11px 15px; border: 1px solid rgba(255,255,255,.55); border-radius: 999px; color: inherit; background: rgba(255,255,255,.08); font-family: "Montserrat", sans-serif; font-size: .78rem; font-weight: 600; letter-spacing: 4px; line-height: 1.25; text-decoration: none; transition: transform .2s ease, background-color .2s ease, box-shadow .2s ease; }
+.easter-popup > a::after { position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.36) 50%, transparent 65%); content: ""; pointer-events: none; transform: translateX(-130%); animation: bonus-glint 15s ease-in-out .75s infinite; }
+.easter-popup > a:hover { background: rgba(255,255,255,.17); box-shadow: 0 0 16px rgba(255,255,255,.16); transform: translateY(-2px); }
 .easter-popup > a:focus-visible { outline: 2px solid var(--paper-light); outline-offset: 4px; }
 .easter-popup button {
   display: grid;
@@ -500,6 +503,7 @@ a { color: inherit; }
 @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
 @keyframes popup-in { from { opacity: 0; transform: translateY(12px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
 @keyframes easter-pop-in { from { opacity: 0; transform: translateY(14px) scale(.9) rotate(-2deg); } to { opacity: 1; transform: translateY(0) scale(1) rotate(0); } }
+@keyframes bonus-glint { 0%, 89% { transform: translateX(-130%); } 96%, 100% { transform: translateX(130%); } }
 
 @media (max-width: 760px) {
   html { scroll-snap-type: y proximity; }
@@ -539,7 +543,7 @@ a { color: inherit; }
   .memory-arrow { width: 36px; height: 36px; font-size: 1.7rem; }
   .memory-frame { padding: 8px 8px 13px; }
   .memory-photo { height: auto; }
-  .memory-frame figcaption { padding-top: 9px; font-size: 1.4rem; }
+  .memory-frame figcaption { padding-top: 9px; font-size: clamp(1.1rem, 4.4vw, 1.35rem); }
   .memories-section .section-jump { margin-top: 14px; }
   .event-card { grid-template-columns: 1fr; margin: 13px auto 10px; padding: 8px 0; }
   .event-item, .event-item:nth-child(3), .event-item:nth-child(4) { min-height: 0; padding: 14px 10px; border-left: 0; border-top: 0; }
@@ -635,7 +639,7 @@ a { color: inherit; }
   .alias-box strong { font-size: 1.55rem; overflow-wrap: anywhere; }
   .alias-box button, .confirmation-button { font-size: .72rem; }
   .easter-popup { right: 12px; bottom: 12px; padding: 10px 10px 10px 14px; font-size: 1.35rem; }
-  .easter-popup > a { font-size: .62rem; letter-spacing: 2.7px; }
+  .easter-popup > a { padding: 9px 12px; font-size: .62rem; letter-spacing: 2.7px; }
   .easter-popup button { width: 34px; height: 34px; }
 }
 @media (prefers-reduced-motion: reduce) {

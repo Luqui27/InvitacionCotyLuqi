@@ -225,13 +225,13 @@ function App() {
     {
       src: "/memories/recuerdo-6.jpeg",
       alt: "Lucas y Coty abrazados, mostrando el anillo de compromiso",
-      caption: "Un anillo, una promesa y el comienzo de nuestro para siempre",
+      caption: "El comienzo de nuestro para siempre",
       date: "",
     },
     {
       src: "/memories/recuerdo-7.jpeg",
       alt: "Lucas y Coty abrazados en el campo, juntos y mirando hacia el futuro",
-      caption: "De la mano, hacia todos los sueños que nos quedan por vivir",
+      caption: "De la mano, siempre",
       date: "",
     },
   ];
@@ -730,7 +730,7 @@ function App() {
           <figure className={`memory-frame memory-frame-${memoryIndex + 1}`} aria-live="polite">
             <img className="memory-photo" src={memories[memoryIndex].src} alt={memories[memoryIndex].alt} />
             <figcaption>
-              <span>{memories[memoryIndex].caption}</span>
+              <span className={memories[memoryIndex].caption.length > 24 ? "memory-caption-long" : ""}>{memories[memoryIndex].caption}</span>
               {memories[memoryIndex].date && <time>{memories[memoryIndex].date}</time>}
             </figcaption>
           </figure>
